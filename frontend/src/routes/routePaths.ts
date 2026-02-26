@@ -3,6 +3,7 @@ export const ROUTES = {
   AUTH: {
     LOGIN: '/login',
     REGISTER: '/register',
+    VERIFY_OTP: '/verify-otp',
   },
   DASHBOARD: {
     ROOT: '/dashboard',

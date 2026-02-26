@@ -7,6 +7,10 @@ const ADMIN_NAME = 'مدير النظام'
 export async function seedAdmin() {
   const exists = await User.findOne({ email: ADMIN_EMAIL })
   if (exists) {
+    if (!exists.isVerified) {
+      exists.isVerified = true
+      await exists.save()
+    }
     console.log('Admin already exists:', ADMIN_EMAIL)
     return exists
   }
@@ -17,6 +21,7 @@ export async function seedAdmin() {
     role: 'admin',
     isApproved: true,
     isBlocked: false,
+    isVerified: true,
   })
   console.log('Admin created:', admin.email)
   return admin

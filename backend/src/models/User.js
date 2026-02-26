@@ -12,6 +12,9 @@ const userSchema = new mongoose.Schema(
     role: { type: String, required: true, enum: roleEnum },
     isBlocked: { type: Boolean, default: false },
     isApproved: { type: Boolean, default: false },
+    isVerified: { type: Boolean, default: false },
+    otp: { type: String, select: false },
+    otpExpires: { type: Date, select: false },
     image: { type: String },
   },
   { timestamps: true }

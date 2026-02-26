@@ -6,6 +6,7 @@ export const ENDPOINTS = {
     REGISTER: `${API}/auth/register`,
     ME: `${API}/auth/me`,
     CHANGE_PASSWORD: `${API}/auth/change-password`,
+    VERIFY_OTP: `${API}/auth/verify-otp`,
   },
   ADMIN: {
     USERS: `${API}/admin/users`,

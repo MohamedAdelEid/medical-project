@@ -76,6 +76,13 @@ export async function updateStatus(req, res) {
   }
   await appointment.save()
   const populated = await Appointment.findById(id).populate('doctor').populate('patient').populate({ path: 'doctor', populate: 'user' }).populate({ path: 'patient', populate: 'user' })
+  if (status === 'confirmed') {
+    const patientUser = await User.findById(populated.patient?.user?._id || populated.patient?.user)
+    const doctorUser = populated.doctor?.user
+    if (patientUser?.email) {
+      await sendAppointmentConfirmation(patientUser.email, patientUser.name, doctorUser?.name, appointment.date)
+    }
+  }
   return success(res, populated)
 }
 

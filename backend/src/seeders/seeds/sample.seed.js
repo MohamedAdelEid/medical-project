@@ -23,14 +23,7 @@ export async function seedSampleData() {
   const specId = specialties[0]._id
 
   if (doctorUsers.length === 0) {
-    const d1 = await User.create({
-      email: 'doctor1@medical.com',
-      password: 'Doctor@123',
-      name: 'د. أحمد حسن',
-      phone: '01011111111',
-      role: 'doctor',
-      isApproved: true,
-    })
+
     const d2 = await User.create({
       email: 'doctor2@medical.com',
       password: 'Doctor@123',

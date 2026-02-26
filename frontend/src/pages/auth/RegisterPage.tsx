@@ -25,7 +25,7 @@ export function RegisterPage() {
   const role = watch('role')
 
   useEffect(() => {
-    getSpecialties().then(setSpecialties).catch(() => {})
+    getSpecialties().then(setSpecialties).catch(() => { })
   }, [])
 
   const onSubmit = async (data: RegisterFormData) => {
@@ -34,8 +34,8 @@ export function RegisterPage() {
         ...data,
         specialtyId: data.role === 'doctor' && data.specialtyId ? data.specialtyId : undefined,
       })
-      toast.success('تم التسجيل')
-      navigate(ROUTES.PATIENT.DASHBOARD)
+      toast.success('تم التسجيل. يرجى التحقق من بريدك الإلكتروني.')
+      navigate(ROUTES.AUTH.VERIFY_OTP, { state: { email: data.email } })
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'فشل التسجيل')
     }

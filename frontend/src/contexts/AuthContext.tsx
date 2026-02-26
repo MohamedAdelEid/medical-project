@@ -64,13 +64,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   )
 
   const register = useCallback(async (data: authApi.RegisterPayload) => {
-    const res = await authApi.register(data)
-    const d = res.data as { user: User; token: string }
-    if (d?.token) storage.setToken(d.token)
-    if (d?.user) {
-      storage.setUser(d.user)
-      setUser(d.user)
-    }
+    await authApi.register(data)
   }, [])
 
   const logout = useCallback(async () => {

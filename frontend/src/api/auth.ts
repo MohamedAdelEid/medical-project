@@ -47,3 +47,13 @@ export async function changePassword(currentPassword: string, newPassword: strin
   if (!res.success) throw new Error(res.message)
   return res
 }
+
+export async function verifyOtp(email: string, otp: string) {
+  const res = await httpClient.post<ApiResponse<{ user: unknown; token: string }>>(
+    ENDPOINTS.AUTH.VERIFY_OTP,
+    { email, otp },
+    { raw: true } as { raw?: boolean }
+  ) as ApiResponse<{ user: unknown; token: string }>
+  if (!res.success) throw new Error(res.message || 'رمز التحقق غير صحيح')
+  return res
+}
