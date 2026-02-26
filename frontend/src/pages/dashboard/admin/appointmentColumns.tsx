@@ -16,6 +16,7 @@ const statusLabels: Record<string, string> = {
   confirmed: 'مؤكد',
   completed: 'مكتمل',
   cancelled: 'ملغي',
+  cancellation_request: 'طلب إلغاء',
 }
 
 interface UseAppointmentColumnsProps {
@@ -65,8 +66,11 @@ export function useAppointmentColumns({ onConfirm, onCancel, onDelete }: UseAppo
       header: 'الحالة',
       cell: ({ row }) => {
         const s = row.original.status
-        const variant = s === 'confirmed' ? 'default' : s === 'cancelled' ? 'destructive' : 'secondary'
-        return <Badge variant={variant}>{statusLabels[s] ?? s}</Badge>
+        let variant: 'default' | 'destructive' | 'secondary' | 'outline' = 'secondary'
+        if (s === 'confirmed') variant = 'default'
+        if (s === 'cancelled') variant = 'destructive'
+        if (s === 'cancellation_request') variant = 'outline'
+        return <Badge variant={variant} className={s === 'cancellation_request' ? 'border-orange-500 text-orange-600' : ''}>{statusLabels[s] ?? s}</Badge>
       },
     },
     {

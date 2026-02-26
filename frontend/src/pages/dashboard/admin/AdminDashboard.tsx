@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Users, Stethoscope, UserCircle, Calendar, CalendarDays, TrendingUp } from 'lucide-react'
+import { Stethoscope, UserCircle, Calendar, CalendarDays, TrendingUp, XCircle } from 'lucide-react'
 import {
   BarChart,
   Bar,
@@ -71,10 +71,11 @@ export function AdminDashboard() {
   ].filter((d) => d.value > 0)
 
   const statCards = [
-    { title: 'إجمالي المستخدمين', value: stats.totalUsers, icon: Users, href: ROUTES.ADMIN.USERS },
     { title: 'الأطباء', value: stats.totalDoctors, icon: Stethoscope, href: ROUTES.ADMIN.DOCTORS },
     { title: 'المرضى', value: stats.totalPatients, icon: UserCircle },
-    { title: 'المواعيد', value: stats.totalAppointments, icon: Calendar },
+    { title: 'التخصصات', value: stats.totalSpecialties, icon: TrendingUp, href: ROUTES.ADMIN.SPECIALTIES },
+    { title: 'إجمالي المواعيد', value: stats.totalAppointments, icon: Calendar },
+    { title: 'المواعيد الملغاة', value: stats.appointmentsByStatus.cancelled, icon: XCircle, color: 'text-red-500' },
   ]
 
   return (

@@ -48,6 +48,11 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
         className="flex-1 flex flex-col min-w-0 hidden md:flex"
       >
         <Header onMobileMenuToggle={() => setMobileMenuOpen((o) => !o)} />
+        {user && !user.isApproved && user.role !== 'admin' && (
+          <div className="bg-yellow-500/10 border-b border-yellow-500/30 p-3 text-center text-yellow-600 font-medium text-sm">
+            حسابك قيد المراجعة حالياً. بعض الميزات قد لا تكون مفعلة حتى تتم الموافقة عليه من قبل الإدارة.
+          </div>
+        )}
         <main className="flex-1 p-4 md:p-6 overflow-auto">{children}</main>
       </motion.div>
       <div className="flex-1 flex flex-col min-w-0 md:hidden">

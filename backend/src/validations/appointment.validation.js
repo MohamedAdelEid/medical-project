@@ -11,3 +11,8 @@ export const updateAppointmentValidation = [
   body('status').optional().isIn(['pending', 'confirmed', 'completed', 'cancelled']).withMessage('حالة غير صحيحة'),
   body('notes').optional().trim(),
 ]
+
+export const rescheduleAppointmentValidation = [
+  param('id').isMongoId().withMessage('معرف الموعد غير صحيح'),
+  body('date').isISO8601().withMessage('التاريخ غير صحيح'),
+]

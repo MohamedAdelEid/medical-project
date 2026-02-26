@@ -15,5 +15,30 @@ export async function updateAppointmentStatus(id: string, body: { status?: strin
 }
 
 export async function cancelAppointment(id: string) {
-  return httpClient.post<Appointment>(ENDPOINTS.APPOINTMENTS.CANCEL(id))
+  return httpClient.post<any>(ENDPOINTS.APPOINTMENTS.CANCEL(id), undefined, { raw: true })
+}
+
+export async function rescheduleAppointment(id: string, body: { date: string }) {
+  return httpClient.post<Appointment>(ENDPOINTS.APPOINTMENTS.RESCHEDULE(id), body)
+}
+
+export async function getDoctorStats() {
+  return httpClient.get<{
+    total: number
+    today: number
+    pending: number
+    confirmed: number
+    completed: number
+    cancelled: number
+  }>(ENDPOINTS.APPOINTMENTS.STATS)
+}
+export async function getPatientStats() {
+  return httpClient.get<{
+    total: number
+    pending: number
+    confirmed: number
+    completed: number
+    cancelled: number
+    cancellation_request: number
+  }>(ENDPOINTS.APPOINTMENTS.PATIENT_STATS)
 }

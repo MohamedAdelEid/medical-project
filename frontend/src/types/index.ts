@@ -37,6 +37,7 @@ export interface Appointment {
   date: string
   status: string
   notes?: string
+  doctorNotes?: string
   createdAt?: string
 }
 

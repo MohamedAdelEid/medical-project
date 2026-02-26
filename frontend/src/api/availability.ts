@@ -13,3 +13,7 @@ export async function getAvailabilityByDoctor(doctorId: string) {
 export async function setMyAvailability(body: { dayOfWeek: number; timeSlots: { start: string; end: string }[] }) {
   return httpClient.post<Availability>(ENDPOINTS.AVAILABILITY.MY, body)
 }
+
+export async function getFreeSlots(doctorId: string, date: string) {
+  return httpClient.get<{ start: string; end: string; isBooked: boolean }[]>(ENDPOINTS.AVAILABILITY.SLOTS(doctorId, date))
+}

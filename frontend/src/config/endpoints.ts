@@ -22,10 +22,14 @@ export const ENDPOINTS = {
     BASE: `${API}/appointments`,
     MY: `${API}/appointments/my`,
     CANCEL: (id: string) => `${API}/appointments/${id}/cancel`,
+    RESCHEDULE: (id: string) => `${API}/appointments/${id}/reschedule`,
+    STATS: `${API}/appointments/stats`,
+    PATIENT_STATS: `${API}/appointments/patient-stats`,
   },
   SPECIALTIES: `${API}/specialties`,
   AVAILABILITY: {
     MY: `${API}/availability/my`,
     BY_DOCTOR: (id: string) => `${API}/availability/doctor/${id}`,
+    SLOTS: (doctorId: string, date: string) => `${API}/availability/slots/${doctorId}?date=${date}`,
   },
 }
