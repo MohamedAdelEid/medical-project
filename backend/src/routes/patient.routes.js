@@ -1,0 +1,11 @@
+import { Router } from 'express'
+import { updateProfile } from '../controllers/patient.controller.js'
+import { authMiddleware } from '../middlewares/auth.middleware.js'
+import { requireRole } from '../middlewares/role.middleware.js'
+
+const router = Router()
+
+router.use(authMiddleware, requireRole('patient'))
+router.patch('/profile', updateProfile)
+
+export default router

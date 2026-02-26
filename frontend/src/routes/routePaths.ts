@@ -1,0 +1,41 @@
+export const ROUTES = {
+  HOME: '/',
+  AUTH: {
+    LOGIN: '/login',
+    REGISTER: '/register',
+  },
+  DASHBOARD: {
+    ROOT: '/dashboard',
+    DASHBOARD: '/dashboard',
+    PROFILE: '/dashboard/profile',
+    SETTINGS: '/dashboard/settings',
+  },
+  ADMIN: {
+    DASHBOARD: '/dashboard',
+    USERS: '/dashboard/users',
+    PATIENTS: '/dashboard/patients',
+    PATIENTS_CREATE: '/dashboard/patients/create',
+    PATIENTS_EDIT: (id: string) => `/dashboard/patients/${id}/edit`,
+    DOCTORS: '/dashboard/doctors',
+    DOCTORS_CREATE: '/dashboard/doctors/create',
+    DOCTORS_EDIT: (id: string) => `/dashboard/doctors/${id}/edit`,
+    SPECIALTIES: '/dashboard/specialties',
+    SPECIALTIES_CREATE: '/dashboard/specialties/create',
+    SPECIALTIES_EDIT: (id: string) => `/dashboard/specialties/${id}/edit`,
+    APPOINTMENTS: '/dashboard/appointments',
+    PROFILE: '/dashboard/profile',
+  },
+  DOCTOR: {
+    DASHBOARD: '/dashboard',
+    AVAILABILITY: '/dashboard/availability',
+    APPOINTMENTS: '/dashboard/appointments',
+    PROFILE: '/dashboard/profile',
+  },
+  PATIENT: {
+    DASHBOARD: '/dashboard',
+    DOCTORS: '/dashboard/doctors',
+    BOOK: (doctorId: string) => `/dashboard/doctors/${doctorId}/book`,
+    MY_APPOINTMENTS: '/dashboard/my-appointments',
+    PROFILE: '/dashboard/profile',
+  },
+} as const

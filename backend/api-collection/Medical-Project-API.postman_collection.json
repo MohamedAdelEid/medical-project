@@ -1,0 +1,402 @@
+{
+  "info": {
+    "name": "Medical Project API",
+    "description": "Backend API for Medical Project. Base URL: {{baseUrl}}/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient@test.com\",\n  \"password\": \"123456\",\n  \"name\": \"أحمد المريض\",\n  \"phone\": \"01012345678\",\n  \"role\": \"patient\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] }
+          }
+        },
+        {
+          "name": "Register (Doctor)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"doctor@test.com\",\n  \"password\": \"123456\",\n  \"name\": \"د. محمد\",\n  \"phone\": \"01012345679\",\n  \"role\": \"doctor\",\n  \"specialtyId\": \"SPECIALTY_ID_HERE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient@test.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"] }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"123456\",\n  \"newPassword\": \"newpass123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/change-password", "host": ["{{baseUrl}}"], "path": ["api", "auth", "change-password"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/admin/dashboard-stats", "host": ["{{baseUrl}}"], "path": ["api", "admin", "dashboard-stats"] }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "role", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "isBlocked", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/admin/users/:id", "host": ["{{baseUrl}}"], "path": ["api", "admin", "users", ":id"], "variable": [{ "key": "id", "value": "USER_ID" }] }
+          }
+        },
+        {
+          "name": "Create User (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@test.com\",\n  \"password\": \"123456\",\n  \"name\": \"مستخدم جديد\",\n  \"phone\": \"01012345680\",\n  \"role\": \"patient\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/users", "host": ["{{baseUrl}}"], "path": ["api", "admin", "users"] }
+          }
+        },
+        {
+          "name": "Bulk Approve/Block Users",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [\"USER_ID_1\", \"USER_ID_2\"],\n  \"isApproved\": true,\n  \"isBlocked\": false\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/users/bulk", "host": ["{{baseUrl}}"], "path": ["api", "admin", "users", "bulk"] }
+          }
+        },
+        {
+          "name": "Bulk Delete Users",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [\"USER_ID_1\", \"USER_ID_2\"]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/users/bulk", "host": ["{{baseUrl}}"], "path": ["api", "admin", "users", "bulk"] }
+          }
+        },
+        {
+          "name": "Approve/Block User",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isApproved\": true,\n  \"isBlocked\": false\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/users/:id", "host": ["{{baseUrl}}"], "path": ["api", "admin", "users", ":id"], "variable": [{ "key": "id", "value": "USER_ID" }] }
+          }
+        },
+        {
+          "name": "Update User (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"الاسم المحدث\",\n  \"phone\": \"01012345681\",\n  \"specialtyId\": \"SPECIALTY_ID\",\n  \"bio\": \"نبذة\",\n  \"contact\": \"تواصل\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/users/:id", "host": ["{{baseUrl}}"], "path": ["api", "admin", "users", ":id"], "variable": [{ "key": "id", "value": "USER_ID" }] }
+          }
+        },
+        {
+          "name": "Get All Appointments",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/appointments?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "appointments"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "status", "value": "" },
+                { "key": "search", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bulk Update Appointments",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [\"APPOINTMENT_ID_1\", \"APPOINTMENT_ID_2\"],\n  \"status\": \"confirmed\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/appointments/bulk", "host": ["{{baseUrl}}"], "path": ["api", "admin", "appointments", "bulk"] }
+          }
+        },
+        {
+          "name": "Bulk Delete Appointments",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [\"APPOINTMENT_ID_1\", \"APPOINTMENT_ID_2\"]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/appointments/bulk", "host": ["{{baseUrl}}"], "path": ["api", "admin", "appointments", "bulk"] }
+          }
+        },
+        {
+          "name": "Update Appointment Status (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/appointments/:id", "host": ["{{baseUrl}}"], "path": ["api", "admin", "appointments", ":id"], "variable": [{ "key": "id", "value": "APPOINTMENT_ID" }] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "List Doctors",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/doctors?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "doctors"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "specialtyId", "value": "" },
+                { "key": "search", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Doctor by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/doctors/:id", "host": ["{{baseUrl}}"], "path": ["api", "doctors", ":id"], "variable": [{ "key": "id", "value": "DOCTOR_ID" }] }
+          }
+        },
+        {
+          "name": "Update Doctor Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"د. محمد\",\n  \"bio\": \"طبيب عام\",\n  \"contact\": \"01012345679\",\n  \"specialtyId\": \"SPECIALTY_ID\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/doctors/profile", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "profile"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patient",
+      "item": [
+        {
+          "name": "Update Patient Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"أحمد\",\n  \"phone\": \"01012345678\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/patient/profile", "host": ["{{baseUrl}}"], "path": ["api", "patient", "profile"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "Create Appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorId\": \"DOCTOR_ID\",\n  \"date\": \"2025-03-01T10:00:00.000Z\",\n  \"notes\": \"ملاحظة اختيارية\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/appointments", "host": ["{{baseUrl}}"], "path": ["api", "appointments"] }
+          }
+        },
+        {
+          "name": "Get My Appointments",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/appointments/my", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "my"] }
+          }
+        },
+        {
+          "name": "Update Appointment Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\",\n  \"notes\": \"ملاحظة\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/appointments/:id", "host": ["{{baseUrl}}"], "path": ["api", "appointments", ":id"], "variable": [{ "key": "id", "value": "APPOINTMENT_ID" }] }
+          }
+        },
+        {
+          "name": "Cancel Appointment",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/appointments/:id/cancel", "host": ["{{baseUrl}}"], "path": ["api", "appointments", ":id", "cancel"], "variable": [{ "key": "id", "value": "APPOINTMENT_ID" }] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Specialties",
+      "item": [
+        {
+          "name": "Get All Specialties",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/specialties", "host": ["{{baseUrl}}"], "path": ["api", "specialties"] }
+          }
+        },
+        {
+          "name": "Create Specialty",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"طب عام\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/specialties", "host": ["{{baseUrl}}"], "path": ["api", "specialties"] }
+          }
+        },
+        {
+          "name": "Update Specialty",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"طب باطني\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/specialties/:id", "host": ["{{baseUrl}}"], "path": ["api", "specialties", ":id"], "variable": [{ "key": "id", "value": "SPECIALTY_ID" }] }
+          }
+        },
+        {
+          "name": "Delete Specialty",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/specialties/:id", "host": ["{{baseUrl}}"], "path": ["api", "specialties", ":id"], "variable": [{ "key": "id", "value": "SPECIALTY_ID" }] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Availability",
+      "item": [
+        {
+          "name": "Get Availability by Doctor",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/availability/doctor/:doctorId", "host": ["{{baseUrl}}"], "path": ["api", "availability", "doctor", ":doctorId"], "variable": [{ "key": "doctorId", "value": "DOCTOR_ID" }] }
+          }
+        },
+        {
+          "name": "Get My Availability",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/availability/my", "host": ["{{baseUrl}}"], "path": ["api", "availability", "my"] }
+          }
+        },
+        {
+          "name": "Set My Availability",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dayOfWeek\": 0,\n  \"timeSlots\": [\n    { \"start\": \"09:00\", \"end\": \"12:00\" },\n    { \"start\": \"14:00\", \"end\": \"17:00\" }\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/availability/my", "host": ["{{baseUrl}}"], "path": ["api", "availability", "my"] }
+          }
+        }
+      ]
+    }
+  ]
+}
